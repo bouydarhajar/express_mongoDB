@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CloudCiné - Catalogue de films</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        .movie-card {
+            margin-bottom: 30px;
+            transition: transform 0.3s ease;
+        }
+        .movie-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+        }
+        .movie-img {
+            height: 300px;
+            object-fit: cover;
+        }
+        .card-title {
+            font-size: 1.1rem;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar navbar-dark bg-dark mb-4">
+        <div class="container">
+            <span class="navbar-brand h1">CloudCiné - Catalogue de films</span>
+        </div>
+    </nav>
+
+    <div class="container">
+        <% if (locals.error) { %>
+            <div class="alert alert-danger" role="alert">
+                <%= error %>
+            </div>
+        <% } %>
+
+        <% if (films && films.length > 0) { %>
+            <div class="row">
+                <% films.forEach(film => { %>
+                    <div class="col-md-6 col-lg-4 col-xl-3">
+                        <div class="card movie-card h-100">
+                            <img src="<%= film.miniature %>" class="card-img-top movie-img" alt="<%= film.titre %>">
+                            <div class="card-body">
+                                <h5 class="card-title"><%= film.titre %></h5>
+                                <p class="card-text">
+                                    <small class="text-muted">
+                                     <%= new Date(film.datepublication).toLocaleDateString('fr-FR') %>
+                                    </small>
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                <% }) %>
+            </div>
+        <% } else { %>
+            <div class="alert alert-info text-center">
+                <h4>Aucun film disponible</h4>
+            </div>
+        <% } %>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html> 
